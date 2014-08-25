@@ -1,1 +1,1 @@
-Welcome to the rpg wiki!
+This is official documentation of RPG project. Choose page from side bar on the right.
