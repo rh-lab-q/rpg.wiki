@@ -1,1 +1,1 @@
-This is official documentation of RPG project. Choose page from side bar on the right.
+This is official documentation of RPG project. Choose page from sidebar on the right.
