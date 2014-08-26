@@ -1,7 +1,13 @@
-Plugins are the main part of RPG. Their purpose is to append Spec class with tags and scripts. Plugin is a class that is derived from `rpg.plugin.Plugin` and overrides at least one of following methods: `extracted`, `patched`, `compiled`, `installed`, `package_built`. Each of them takes `(spec, sack, current_dir)` parameters. `spec` is instance of Spec class, `sack` is initialized sack from DNF and `current_dir` is pathlib.Path instance where are project files of future RPM package located. `current_dir` is different in each phase. The directory of project files in phases are:
+Plugins are the main part of RPG. Their purpose is to append Spec class with tags and scripts. Whole process of creating spec file from source code in RPG app is following:
+* run plugins in project directory - they fill some spec tags/scripts
+* guessed values from Spec instance are auto filled in GUI forms and user can modify them
+* next spec's phase (`%prep`, `%build`, `%install`, `%files`) is executed and new directory is created
+* repeat steps for new directory
+
+Plugin is a class that is derived from `rpg.plugin.Plugin` and overrides at least one of following methods: `extracted`, `patched`, `compiled`, `installed`, `package_built`. Each of them takes `(spec, sack, current_dir)` parameters. `spec` is instance of Spec class, `sack` is initialized sack from DNF and `current_dir` is pathlib.Path instance where are project files of future RPM package located. `current_dir` is different in each phase. The directory of project files in phases are:
 * extracted phase - raw files are extracted from chosen archive or copied files from project working directory
 * patched phase - after application of patches on source files
-* compiled phase - after execution of %build script (e.g. calling `make`)
+* compiled phase - after execution of `%build` script (e.g. calling `make`)
 * installed phase - directory containing files after `make install`
 * package_built - path to final rpm package
 
