@@ -1,4 +1,4 @@
-The flow of creating RPM with usage of mock
+### The flow of creating RPM with usage of mock
 
 (1) init mock in the background to download all repos from taget distro / arch after first GUI page
 
