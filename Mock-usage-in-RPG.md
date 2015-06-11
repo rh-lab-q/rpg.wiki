@@ -4,7 +4,7 @@
 
 (2) init `hawkey.Sack` with cache dir inside mock build after mock download ends.
 
-(3) before spec, rpm, srpm generation it should transfer all Files objects from `spec.(Build)Requires` to packages using `hawkey.Selector(fil=...)` and `hawkey.Goal.install()`
+(3) before spec, rpm, srpm generation it should transfer all Files objects from `spec.(Build)Requires` to packages using `hawkey.Selector(file=...)` and `hawkey.Goal.install()`
 
 (4) when mock build fails because of `bash: <cmd>: command not found...`, then append `File("/usr/bin/<cmd>")` into `spec.BuildRequires` and repeat step 3
 
