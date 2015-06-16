@@ -1,6 +1,6 @@
 ### The flow of creating RPM with usage of mock
 
-(1) init mock in the background to download all repos from taget distro / arch after first GUI page
+(1) init mock in the background to download all repos from taget distro / arch (https://github.com/rh-lab-q/rpg/issues/153) after first GUI page (https://github.com/rh-lab-q/rpg/issues/152)
 
 (2) init `hawkey.Sack` with cache dir inside mock build after mock download ends.
 
